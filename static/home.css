@@ -1,0 +1,305 @@
+  * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a1a;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .app-container {
+            width: 1200px;
+            height: 700px;
+            background: #2a2a2a;
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* Navigation Header */
+        .nav-header {
+            background: rgba(42, 42, 42, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #3a3a3a;
+            z-index: 10;
+        }
+
+        .app-title {
+            font-size: 18px;
+            font-weight: 300;
+            color: white;
+            opacity: 0.9;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #999;
+            text-decoration: none;
+            font-size: 16px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            color: white;
+            background: rgba(107, 142, 90, 0.2);
+        }
+
+        .nav-link.profile {
+            background: #6b8e5a;
+            color: white;
+        }
+
+        .nav-link.profile:hover {
+            background: #5a7a4f;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            display: flex;
+        }
+
+        /* Left Panel - Weather Display */
+        .weather-panel {
+            flex: 1;
+            background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .weather-content {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 40px;
+            color: white;
+        }
+
+        .main-weather {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .temperature {
+            font-size: 120px;
+            font-weight: 100;
+            line-height: 0.8;
+            margin-bottom: 20px;
+        }
+
+        .location-info {
+            margin-bottom: 10px;
+        }
+
+        .location {
+            font-size: 32px;
+            font-weight: 300;
+            margin-bottom: 5px;
+        }
+
+        .date-time {
+            font-size: 16px;
+            opacity: 0.8;
+            margin-bottom: 30px;
+        }
+
+        .weather-status {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .weather-icon {
+            font-size: 32px;
+            opacity: 0.8;
+        }
+
+        /* Right Panel */
+        .info-panel {
+            width: 400px;
+            background: #2a2a2a;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .search-section {
+            padding: 40px;
+            border-bottom: 1px solid #3a3a3a;
+        }
+
+        .search-container {
+            position: relative;
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #4a4a4a;
+            padding: 15px 0;
+            color: white;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: #888;
+        }
+
+        .search-input:focus {
+            border-bottom-color: #6b8e5a;
+        }
+
+        .search-btn {
+            width: 50px;
+            height: 50px;
+            background: #6b8e5a;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: background 0.3s ease;
+        }
+
+        .search-btn:hover {
+            background: #5a7a4f;
+        }
+
+        .locations-section {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .location-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .location-item {
+            color: #999;
+            font-size: 16px;
+            cursor: pointer;
+            padding: 10px 0;
+            border-bottom: 1px solid #3a3a3a;
+            transition: color 0.3s ease;
+        }
+
+        .location-item:hover {
+            color: #6b8e5a;
+        }
+
+        .location-item:last-child {
+            border-bottom: none;
+        }
+
+        .weather-details {
+            background: #333;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: auto;
+        }
+
+        .details-title {
+            color: white;
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 25px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            color: #999;
+            font-size: 16px;
+        }
+
+        .detail-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .detail-value {
+            color: white;
+            font-weight: 500;
+        }
+
+        /* Glass effect for rain drops */
+        .rain-drop {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .app-container {
+                width: 100vw;
+                height: 100vh;
+                border-radius: 0;
+            }
+
+            .nav-header {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .main-content {
+                flex-direction: column;
+            }
+
+            .info-panel {
+                width: 100%;
+                max-height: 50vh;
+            }
+
+            .temperature {
+                font-size: 80px;
+            }
+
+            .location {
+                font-size: 24px;
+            }
+        }

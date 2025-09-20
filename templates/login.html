@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link type="text/css" rel="stylesheet" href="{{url_for('static',filename = 'login.css')}}">
+    <title>Weather App Login</title>
+    <style>
+        /* CSS code from below goes here */
+    </style>
+</head>
+<body>
+  
+  <div class="container">
+        <div class="weather-animation">⛅</div>
+        <h1>Welcome 🌤️</h1>
+    
+        <form action="/" method="post" class="form-container" id="loginForm">
+            
+            <p class="error-message" id="errorMessage">{{error}}</p>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" name="email" id="email" placeholder="Enter your email" required>
+                <div class="input-icon">✉️</div>
+            </div>
+    
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" name="password" id="password" placeholder="Enter your password" required>
+                <div class="input-icon">🔒</div>
+            </div>
+
+            <input type="submit" value="Sign In">
+            
+            <p class="register-link">Not registered yet? <a href="/register">Create an account</a></p>
+       </form>
+    </div>
+
+    <script>
+        // Form submission loading state
+        document.getElementById('loginForm').addEventListener('submit', function() {
+            this.classList.add('loading');
+            const submitBtn = this.querySelector('input[type="submit"]');
+            submitBtn.value = 'Signing In...';
+        });
+
+        // Enhanced form validation feedback
+        const inputs = document.querySelectorAll('input[type="email"], input[type="password"]');
+        inputs.forEach(input => {
+            input.addEventListener('blur', function() {
+                if (this.value && !this.validity.valid) {
+                    this.style.animation = 'shake 0.5s ease-in-out';
+                    setTimeout(() => {
+                        this.style.animation = '';
+                    }, 500);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

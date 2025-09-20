@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link type="text/css" rel="stylesheet" href="{{url_for('static',filename='profile.css')}}">    <title>Document</title>
+</head>
+<body>
+     <div class="profile-container">
+        <!-- Left Sidebar -->
+        <div class="sidebar">
+            <div class="profile-section">
+               
+                <div class="profile-name">Profile Info</div>
+            </div>
+
+            <ul class="menu-list">
+                <li class="sign-out">
+                    <a href="{{url_for('home')}}" class="menu-link">
+                    <span class="menu-icon"> Home</span>
+                   
+                </a>
+                 <li class="sign-out">
+                    <a href="{{url_for('logout')}}" class="menu-link">
+                    <span class="menu-icon"> Logout</span>
+                   
+                </a>
+                </li>
+                
+               
+                
+            </ul>
+
+           
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <h1 class="page-title">Account Settings</h1>
+
+            <form action="/prpfile" method="POST">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="name" class="form-label">Name: </label>
+                        <input type="text" id="firstName" name="name" class="form-input" value="{{user.name}}" placeholder="Michelle">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone" class="form-label">Phone: </label>
+                        <input type="number" id="lastName" name="phone" class="form-input" value="{{user.phone}}" placeholder="Brian">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="city" class="form-label">City</label>
+                        <input type="text" id="username" name="city" class="form-input" value="{{user.city}}" placeholder="Michelle11">
+                    </div>
+                   
+                    
+                     
+                    <div class="form-group">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" id="password" name="password" class="form-input password-input" value="{{user.password}}" placeholder="••••••••••••">
+                    </div>
+                   
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <button type="button" class="btn btn-secondary">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Add interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            // Menu item click handler
+            const menuLinks = document.querySelectorAll('.menu-link');
+            
+            menuLinks.forEach(link => {
+            
+            });
+
+            // Form input focus effects
+            const inputs = document.querySelectorAll('.form-input');
+            
+            inputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    this.style.transform = 'translateY(-1px)';
+                });
+                
+                input.addEventListener('blur', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+
+            // Profile picture upload simulation
+            const addPhotoBtn = document.querySelector('.add-photo');
+            addPhotoBtn.addEventListener('click', function() {
+                const input = document.createElement('input');
+                input.type = 'file';
+                input.accept = 'image/*';
+                input.style.display = 'none';
+                
+                input.addEventListener('change', function(e) {
+                    if (e.target.files && e.target.files[0]) {
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            document.querySelector('.profile-image img').src = e.target.result;
+                        };
+                        reader.readAsDataURL(e.target.files[0]);
+                    }
+                });
+                
+                input.click();
+            });
+
+            // Form submission
+            const form = document.querySelector('form');
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Simulate save animation
+                const saveBtn = document.querySelector('.btn-primary');
+                const originalText = saveBtn.textContent;
+                saveBtn.textContent = 'Saving...';
+                saveBtn.style.opacity = '0.7';
+                
+                setTimeout(() => {
+                    saveBtn.textContent = 'Saved!';
+                    saveBtn.style.background = '#48BB78';
+                    
+                    setTimeout(() => {
+                        saveBtn.textContent = originalText;
+                        saveBtn.style.background = '#4A5BAF';
+                        saveBtn.style.opacity = '1';
+                    }, 1500);
+                }, 1000);
+            });
+        });
+    </script>
+</body>
+</html>

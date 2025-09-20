@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link type="text/css" rel="stylesheet" href="{{url_for('static',filename='home.css')}}">
+    <title>Home Page </title>
+</head>
+<body>
+    <div class="app-container">
+         <div class="nav-header">
+            <div class="app-title">MY Weather Forecast</div>
+            <div class="nav-links">
+                <a href="{{url_for('home')}}" class="nav-link ">Home</a>
+                <a href="{{url_for('profile')}}" class="nav-link ">Profile</a>
+                <a href="{{url_for('logout')}}" class="nav-link">Logout</a>
+            </div>
+         </div>
+   
+        <!-- Left Panel - Weather Display -->
+     <div class="main-content">
+        <div class="weather-panel" style="background: url('{{ background_gif }}') no-repeat center center/cover;">
+            <div class="weather-content">
+                <div class="app-title">MY Weather Forcast</div>
+                {% if err %}
+                    <p style="color:red;">{{ err }}</p>
+                {% endif %}
+                 {% if wheather %}
+                <div class="main-weather">
+                    <div class="temperature">{{wheather.main.temp | round(1)}} °C</div>
+                    <div class="location-info">
+                        <div class="location">{{wheather.name}}</div>
+                        <div class="date-time">06:09 • Sunday, 6 Oct '19</div>
+                    </div>
+                    <div class="weather-status">
+                        <span class="weather-icon">
+                            {% if icon_url %}
+                            <img src="{{ icon_url }}" alt="Weather icon">
+                            {% endif %}
+                        </span>
+                        <span>{{ wheather.weather[0].description }}</span>
+                    </div>
+                </div>
+                {%endif%}
+                
+              <!-- Spacer -->
+            </div>
+        </div>
+
+     
+        
+    
+        <!-- Right Panel - Info -->
+        <div class="info-panel">
+            <div class="search-section">
+                <form action="/home" method="POST">
+                    <div class="search-container">
+                    <input type="text" name="city" class="search-input" placeholder="Another location">
+                    <button class="search-btn">🔍</button>
+                </div>
+                </form>
+                
+            </div>
+
+            <div class="locations-section">
+              
+                <div class="location-list">
+                    
+                    <div class="location-item">New York</div>
+                    <div class="location-item"><a href="">Profile</a></div>
+                    <div class="location-item" ><a class="location-item" href="">Logout</a></div>
+                </div>
+
+                <div class="weather-details">
+                {%if wheather%}
+                    <div class="details-title">Weather Details</div>
+                    <div class="detail-row">
+                        <span>Cloudy</span>
+                        <span class="detail-value">86%</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Humidity</span>
+                        <span class="detail-value">{{wheather.humidity }}%</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Wind</span>
+                        <span class="detail-value">{{wheather.wind.speed}}8km/h</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Rain</span>
+                        <span class="detail-value">8mm</span>
+                    </div>
+                </div>
+                {%endif%}
+            </div>
+        </div>
+    </div>
+</div>
+
+    <script>
+        // Add interactive rain drops
+        function createRainDrop() {
+            const rainDrop = document.createElement('div');
+            rainDrop.className = 'rain-drop';
+            
+            const size = Math.random() * 3 + 2;
+            const left = Math.random() * 100;
+            const duration = Math.random() * 3 + 2;
+            const delay = Math.random() * 2;
+            
+            rainDrop.style.width = `${size}px`;
+            rainDrop.style.height = `${size}px`;
+            rainDrop.style.left = `${left}%`;
+            rainDrop.style.top = '-10px';
+            rainDrop.style.animation = `rainDrop ${duration}s linear ${delay}s infinite`;
+            
+            document.querySelector('.weather-panel').appendChild(rainDrop);
+            
+            setTimeout(() => {
+                if (rainDrop.parentNode) {
+                    rainDrop.parentNode.removeChild(rainDrop);
+                }
+            }, (duration + delay) * 1000);
+        }
+
+        // Create rain drops periodically
+        setInterval(createRainDrop, 200);
+
+        // Search functionality
+        document.querySelector('.search-btn').addEventListener('click', function() {
+            const input = document.querySelector('.search-input');
+            if (input.value.trim()) {
+                console.log('Searching for:', input.value);
+                // Add your search logic here
+            }
+        });
+
+        // Enter key for search
+        document.querySelector('.search-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.querySelector('.search-btn').click();
+            }
+        });
+
+        // Location item clicks
+        document.querySelectorAll('.location-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const location = this.textContent;
+                document.querySelector('.location').textContent = location;
+                console.log('Selected location:', location);
+                // Add your location change logic here
+            });
+        });
+
+        // Update time
+        function updateTime() {
+            const now = new Date();
+            const options = { 
+                hour: '2-digit', 
+                minute: '2-digit',
+                weekday: 'long',
+                day: 'numeric',
+                month: 'short',
+                year: '2-digit'
+            };
+            const timeString = now.toLocaleString('en-GB', options);
+            const [time, day, date] = timeString.split(', ');
+            document.querySelector('.date-time').textContent = `${time} • ${day}, ${date}`;
+        }
+
+        // Update time every minute
+        updateTime();
+        setInterval(updateTime, 60000);
+    </script>
+
+
+</body>
+</html>
